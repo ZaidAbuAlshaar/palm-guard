@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add("js");if(location.search.includes("shot"))document.documentElement.classList.add("shot")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Palm Guard | Early detection of Red Palm Weevil in date palms</title>
-<meta name="description" content="Palm Guard is a low-cost, solar-powered device that listens to each date palm's trunk for Red Palm Weevil larvae and alerts the farmer while the palm can still be saved.">
+<meta name="description" content="Palm Guard is a low-cost, solar-powered device that listens to each date palm's trunk for Red Palm Weevil larvae and alerts the farmer while there is still time to act.">
 <meta property="og:title" content="Palm Guard | We listen to the palm from the inside">
 <meta property="og:description" content="A solar-powered sensor on every date palm, a LoRa link to the farm, and an alert that names the tree.">
 <meta property="og:image" content="https://zaidabualshaar.github.io/palm-guard/img/hero_device.jpg">
@@ -106,51 +106,130 @@ section{padding:120px 0}
 
 /* demo */
 .demo{background:var(--bg2)}
-.demo-head{max-width:760px;margin-bottom:48px}
+.demo-head{max-width:780px;margin-bottom:44px}
 .demo-head h2{margin-bottom:18px}
-.board{display:grid;grid-template-columns:1.35fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0A1F1A}
-.board-map{padding:26px;border-right:1px solid var(--line)}
-.board-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-.board-bar .t{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.board-bar .t strong{color:var(--ink);font-weight:500}
-.ctrls{display:flex;gap:10px}
-.ctrls button{font:600 14px var(--body);height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(239,232,218,.3);background:transparent;color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
-.ctrls button.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.ctrls button:active{transform:scale(.97)}
-.ctrls button:disabled{opacity:.45;cursor:default}
-.grid{display:grid;grid-template-columns:22px repeat(12,1fr);gap:8px;align-items:center}
-.grid .rl{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
-.palm{aspect-ratio:1;border-radius:50%;border:0;background:rgba(127,168,138,.28);cursor:pointer;position:relative;transition:background .4s,transform .2s;padding:0}
-.palm::after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--leaf);opacity:.85;transition:background .4s}
-.palm:hover{transform:scale(1.15)}
-.palm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.palm.ping::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(239,232,218,.5);animation:ping .9s ease-out forwards}
-.palm.watch{background:rgba(216,174,102,.25)}
-.palm.watch::after{background:#BFA06A}
-.palm.flag{background:rgba(216,174,102,.35)}
-.palm.flag::after{background:var(--accent);opacity:1}
-.palm.flag::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);animation:pulse 1.6s ease-in-out infinite}
-.palm.sel{box-shadow:0 0 0 2px var(--ink)}
-@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(1.6);opacity:0}}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.25);opacity:.3}}
-.legend{display:flex;gap:22px;margin-top:20px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0A1F1A}
+.board-map{padding:22px 22px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-width:0}
+.board-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;gap:2px;background:rgba(0,0,0,.18)}
+.seg button{font:500 13.5px var(--body);height:34px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.ctrl button:focus-visible,.inspect:focus-visible,.log button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.clock{font:500 14px var(--mono);color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.clock i{width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(127,168,138,.18)}
+.clock.run i{animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.mapbox{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0C241D}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hint{position:absolute;left:50%;top:14px;transform:translate(-50%,-6px);background:var(--accent);color:var(--accent-ink);font:600 13.5px var(--body);padding:8px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s}
+.hint.on{opacity:1;transform:translate(-50%,0)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:#06140F;border:1px solid rgba(239,232,218,.22);color:var(--ink);font:500 12.5px/1.45 var(--mono);padding:7px 11px;border-radius:8px;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .15s;white-space:nowrap;z-index:2}
+.tip.on{opacity:1}
+.tip.below{transform:translate(-50%,10px)}
+.simtag{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(216,174,102,.45);border-radius:999px;padding:3px 9px;margin-right:4px}
+/* palms (svg) */
+.farm-txt{font:500 22px var(--mono);fill:rgba(239,232,218,.72)}
+.p{cursor:pointer;outline:none}
+.p .hov{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.p:hover .hov{transform:scale(1.07)}
+.p .basin{fill:rgba(0,0,0,.2);stroke:rgba(239,232,218,.05)}
+.p .shadow{fill:rgba(0,0,0,.32)}
+.p .led{fill:#355A47}
+.p .ring,.p .pulse,.p .selr{fill:none;opacity:0}
+.p.watch .ring{opacity:1;stroke:#D8AE66;stroke-width:3.5;stroke-dasharray:7 8;animation:spin 10s linear infinite}
+.p.watch .led{fill:#D8AE66}
+.p.flag .ring{opacity:1;stroke:#E8C27F;stroke-width:4.5;stroke-dasharray:none;animation:none}
+.p.flag .pulse{stroke:#E8C27F;stroke-width:2.5;animation:pulse2 1.9s ease-out infinite}
+.p.flag .led{fill:#E8C27F}
+.p.noise .ring{opacity:1;stroke:rgba(239,232,218,.6);stroke-width:2.5;stroke-dasharray:2 6;animation:none}
+.p.sel .selr{opacity:1;stroke:var(--ink);stroke-width:3}
+.p:focus-visible .selr{opacity:1;stroke:var(--accent);stroke-width:3.5}
+.p .pin{opacity:0;transition:opacity .35s}
+.p.flag .pin{opacity:1}
+.p .pin rect{fill:#E8C27F}
+.p .pin text{font:700 21px var(--mono);fill:#1A1408}
+.p.sent .pin rect{fill:var(--ink)}
+.p.sent .ring{stroke:var(--ink)}
+.p.sent .pulse{animation:none}
+.ca .p:not(.watch):not(.flag) .led{animation:ciA .8s ease-out var(--dl) both}
+.cb .p:not(.watch):not(.flag) .led{animation:ciB .8s ease-out var(--dl) both}
+@keyframes ciA{0%,100%{fill:#355A47}35%{fill:#C7F5D3}}
+@keyframes ciB{0%,100%{fill:#355A47}35%{fill:#C7F5D3}}
+.gw-ring{fill:none;stroke:rgba(127,168,138,.55);stroke-width:2;opacity:0}
+.ca .gw-ring{animation:gwA 1.5s ease-out}
+.cb .gw-ring{animation:gwB 1.5s ease-out}
+@keyframes gwA{from{transform:scale(1);opacity:.8}to{transform:scale(7);opacity:0}}
+@keyframes gwB{from{transform:scale(1);opacity:.8}to{transform:scale(7);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse2{from{transform:scale(1);opacity:.85}to{transform:scale(1.55);opacity:0}}
+/* controls */
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ctrl .go{font:600 14.5px var(--body);height:42px;min-width:104px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:transform .2s,background .2s}
+.ctrl .go:hover{background:#E4BE7C}
+.ctrl .go:active,.ctrl .ghost:active{transform:scale(.97)}
+.ctrl .go:disabled{opacity:.45;cursor:default}
+.ctrl .ghost{font:600 14px var(--body);height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(239,232,218,.3);background:transparent;color:var(--ink);cursor:pointer}
+.ctrl .seg button{height:32px;padding:0 11px;font:500 13px var(--mono)}
+.scrub{flex:1;min-width:180px}
+.scrub input{width:100%;-webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer;margin:0}
+.scrub input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--pct,0%),rgba(239,232,218,.16) var(--pct,0%))}
+.scrub input::-moz-range-track{height:4px;border-radius:4px;background:rgba(239,232,218,.16)}
+.scrub input::-moz-range-progress{height:4px;border-radius:4px;background:var(--accent)}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-6px;border:0}
+.scrub input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:0}
+.scrub input:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.nights{display:grid;grid-template-columns:repeat(3,1fr);font:500 11.5px var(--mono);color:var(--faint);margin-top:2px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.count small{display:block;font-size:12.5px;color:var(--faint)}
+.count b{font:500 21px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.count .hot b{color:var(--accent)}
+.legend{display:flex;gap:8px 20px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:8px}
-.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
-.board-side{padding:26px;display:flex;flex-direction:column;gap:18px}
-.alert{border-radius:12px;padding:18px 18px 16px;background:var(--panel);border:1px solid var(--line);min-height:118px}
-.alert .k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;box-sizing:border-box}
+/* side */
+.board-side{padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.alert{border-radius:12px;padding:16px 18px 15px;background:var(--panel);border:1px solid var(--line);min-height:122px;transition:background .3s,border-color .3s}
 .alert h4{font:600 19px/1.3 var(--display);letter-spacing:-.01em;margin-bottom:6px}
 .alert p{font-size:14.5px}
 .alert.hot{border-color:rgba(216,174,102,.6);background:rgba(216,174,102,.1)}
 .alert.hot h4{color:var(--accent)}
-.readings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.readings div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.readings small{display:block;font-size:12.5px;color:var(--faint)}
-.readings b{font:500 20px var(--mono);color:var(--ink)}
-.wave{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.wave small{font-size:12.5px;color:var(--faint)}
-.wave canvas{width:100%;height:84px;display:block;margin-top:6px}
-.disclaim{margin-top:18px;font-size:14.5px;color:var(--ink);max-width:80ch}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pcard header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard h4{font:600 20px var(--display);letter-spacing:-.01em}
+.chip{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:rgba(127,168,138,.16);color:#A9CDB3;white-space:nowrap}
+.chip.watch{background:rgba(216,174,102,.16);color:#E2BF83}
+.chip.flag{background:var(--accent);color:var(--accent-ink)}
+.chip.noise{background:rgba(239,232,218,.1);color:var(--muted)}
+.chip.sent{background:var(--ink);color:var(--bg)}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readings div{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.readings small{display:block;font-size:12px;color:var(--faint)}
+.readings b{font:500 16.5px var(--mono);color:var(--ink)}
+.readings b.hi{color:var(--accent)}
+.chart small{font-size:12px;color:var(--faint)}
+.chart canvas{width:100%;display:block;margin-top:4px}
+#spark{height:96px}
+#wave{height:70px}
+.inspect{font:600 14.5px var(--body);height:42px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.inspect:active{transform:scale(.98)}
+.logbox{border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px}
+.log{list-style:none;max-height:178px;overflow:auto;scrollbar-width:thin}
+.log li+li{border-top:1px solid var(--line)}
+.log .le{all:unset;box-sizing:border-box;display:grid;grid-template-columns:96px 1fr;gap:10px;width:100%;padding:8px 2px;font-size:13.5px;line-height:1.45;color:var(--muted);cursor:pointer}
+.log button.le:hover{color:var(--ink)}
+.log div.le{cursor:default}
+.scrub input:disabled{opacity:.4;cursor:default}
+.log .t{font:500 12px/1.9 var(--mono);color:var(--faint)}
+.log .alert-l{color:var(--accent)}
+.log .empty{font-size:13.5px;color:var(--faint);padding:6px 2px 10px}
+.demo-foot{margin-top:22px}
+.board-map .rules{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rules ol{list-style:none;counter-reset:r;display:grid;gap:8px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:26px 1fr;font-size:14.5px;color:var(--muted)}
+.rules li::before{content:counter(r);font:600 12px/1.9 var(--mono);color:var(--accent)}
+.disclaim{font-size:14.5px;color:var(--ink);max-width:62ch}
 
 /* status bento */
 .status h2{max-width:16ch;margin-bottom:56px}
@@ -255,7 +334,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:point
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .palm.flag::before,.palm.ping::before{animation:none}
+  .p .ring,.p .pulse,.p .led,.gw-ring,.clock i{animation:none!important}
+  .p .hov{transition:none}
   .how-media .frame img{transition:none}
 }
 
@@ -290,7 +370,12 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:point
   .collage .c{grid-column:1/3}
   .stats{grid-template-columns:1fr}
   .stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .grid{gap:5px;grid-template-columns:16px repeat(12,1fr)}
+  .count{grid-template-columns:1fr 1fr}
+  .demo-foot{grid-template-columns:1fr}
+  .board-map,.board-side{padding:16px}
+  .seg button{padding:0 11px;font-size:12.5px}
+  .log .le{grid-template-columns:84px 1fr}
+  .readings b{font-size:14.5px}
   .bento{grid-template-columns:1fr}
   .cell.photo,.cell.wide{grid-column:auto}
   .cell.wide .pad{grid-template-columns:1fr}
@@ -407,33 +492,75 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:point
     <div class="demo-head">
       <div class="eyebrow rv">Interactive demo</div>
       <h2 class="rv" style="--d:.06s">Watch one farm over three nights.</h2>
-      <p class="lead rv" style="--d:.12s">Press play to run a simulated farm of 96 palms. Click any palm to see what its device would report.</p>
+      <p class="lead rv" style="--d:.12s">A simulated farm of 96 date palms, seen from above. From the air every palm looks healthy. Press play to see what the sensors pick up, or hide an infestation yourself and watch the demo narrow 96 palms down to one.</p>
     </div>
     <div class="board rv">
       <div class="board-map">
         <div class="board-bar">
-          <div class="t"><strong>Simulated farm</strong>, 96 palms &nbsp;|&nbsp; <span id="clock">Night 1, 18:00</span></div>
-          <div class="ctrls"><button class="go" id="play">Play the night</button><button id="reset">Reset</button></div>
+          <div class="seg" id="scn" role="group" aria-label="Scenario">
+            <button type="button" data-s="infest" aria-pressed="true">Early infestation</button>
+            <button type="button" data-s="wind" aria-pressed="false">Windy nights</button>
+            <button type="button" data-s="you" aria-pressed="false">Your turn</button>
+          </div>
+          <div class="clock" id="clockwrap"><span class="simtag">Simulated data</span><i aria-hidden="true"></i><span id="clock">Night 1, 18:00</span></div>
         </div>
-        <div class="grid" id="grid" role="group" aria-label="Demo farm map"></div>
-        <div class="legend"><span><i style="background:var(--leaf)"></i>Normal</span><span><i style="background:#BFA06A"></i>Unusual sound, watching</span><span><i style="background:var(--accent)"></i>Flagged for inspection</span></div>
+        <div class="mapbox" id="mapbox">
+          <svg id="farm" viewBox="0 0 1220 770" role="group" aria-label="Simulated farm map: 96 palms in rows A to H and columns 1 to 12. Use the arrow keys to move between palms."></svg>
+          <div class="hint" id="hint" aria-hidden="true">Tap a palm to hide an infestation in it</div>
+          <div class="tip" id="tip" aria-hidden="true"></div>
+        </div>
+        <div class="ctrl">
+          <button class="go" id="play" type="button">Play</button>
+          <div class="seg" id="speed" role="group" aria-label="Playback speed">
+            <button type="button" data-v="1" aria-pressed="true">1x</button>
+            <button type="button" data-v="2" aria-pressed="false">2x</button>
+            <button type="button" data-v="4" aria-pressed="false">4x</button>
+          </div>
+          <div class="scrub"><input type="range" id="scrub" min="0" max="143" value="0" step="1" aria-label="Time across three nights"><div class="nights" aria-hidden="true"><span>Night 1</span><span>Night 2</span><span>Night 3</span></div></div>
+          <button class="ghost" id="reset" type="button">Reset</button>
+        </div>
+        <div class="count">
+          <div><small>Check-ins</small><b id="c1">0</b></div>
+          <div><small>Above alert level</small><b id="c2">0</b></div>
+          <div><small>Ignored as noise</small><b id="c3">0</b></div>
+          <div id="c4w"><small>Alerts</small><b id="c4">0</b></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--leaf)"></i>Normal</span>
+          <span><i style="border:2px dashed #D8AE66"></i>Unusual sound, watching</span>
+          <span><i style="background:#E8C27F"></i>Flagged for inspection</span>
+          <span><i style="border:2px dotted rgba(239,232,218,.6)"></i>Farm-wide noise, ignored</span>
+          <span><i style="border:2px solid var(--ink)"></i>Inspector sent</span>
+        </div>
+        <div class="rules">
+          <div class="k">How this demo decides (illustrative rules)</div>
+          <ol>
+            <li>Sound on many palms at the same moment is farm-wide noise, such as wind or a pump. It is ignored.</li>
+            <li>A single unusual sound that does not repeat within 4 hours is dismissed.</li>
+            <li>A feeding-like pattern that returns on a second night, with matching trunk vibration, sends an alert that names the palm.</li>
+          </ol>
+        </div>
       </div>
       <div class="board-side">
-        <div class="alert" id="alert" aria-live="polite">
-          <div class="k">Simulation</div>
-          <h4>All palms reporting normally</h4>
-          <p>Press "Play the night" to start the simulation.</p>
+        <div class="alert" id="alert" aria-live="polite"></div>
+        <div class="pcard">
+          <header><h4 id="p-id" tabindex="-1">Palm B-04</h4><span class="chip" id="p-chip">Normal</span></header>
+          <div class="readings">
+            <div><small>Sound in trunk</small><b id="r-ac">quiet</b></div>
+            <div><small>Trunk vibration</small><b id="r-vb">steady</b></div>
+            <div><small>Temperature</small><b id="r-t">30.8 °C</b></div>
+            <div><small>Battery (solar)</small><b id="r-b">97 %</b></div>
+          </div>
+          <div class="chart"><small>Feeding-like sound across the three nights</small><canvas id="spark" width="760" height="192" aria-hidden="true"></canvas></div>
+          <div class="chart"><small id="w-lbl">Simulated sound inside palm B-04</small><canvas id="wave" width="760" height="140" aria-hidden="true"></canvas></div>
+          <button class="inspect" id="inspect" type="button" hidden>Send an inspector</button>
         </div>
-        <div class="readings" id="readings">
-          <div><small>Palm</small><b id="r-id">B-04</b></div>
-          <div><small>Feeding-like sound</small><b id="r-ac">low</b></div>
-          <div><small>Temperature</small><b id="r-t">28.4 °C</b></div>
-          <div><small>Humidity</small><b id="r-h">41 %</b></div>
-        </div>
-        <div class="wave"><small id="w-lbl">Sound inside palm B-04 (simulated)</small><canvas id="wave" width="600" height="168" aria-hidden="true"></canvas></div>
+        <div class="logbox"><div class="k">Event log</div><ol class="log" id="log"></ol></div>
       </div>
     </div>
-    <p class="disclaim">This demo uses simulated readings to show how the dashboard works. It is not field data, and the alert logic shown is illustrative. The real system's detection and false-alarm rates will be measured in the Qatar pilot.</p>
+    <div class="demo-foot">
+      <p class="disclaim">This demo runs on simulated readings to show how the dashboard works. It is not field data, and the rules above are a simplified illustration of the alert logic. The real system's detection and false-alarm rates will be measured in the Qatar pilot.</p>
+    </div>
   </div>
 </section>
 
@@ -595,79 +722,327 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{
 }),{rootMargin:'-45% 0px -45% 0px'});
 if(matchMedia('(min-width:1001px)').matches) steps.forEach(s=>so.observe(s)); else steps.forEach(s=>s.classList.add('on'));
 
-/* ---------- demo farm (simulated data) ---------- */
-const rows='ABCDEFGH', grid=document.getElementById('grid');
-const palms=[];
-let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(let r=0;r<8;r++){
-  const lab=document.createElement('span');lab.className='rl';lab.textContent=rows[r];grid.appendChild(lab);
-  for(let c=0;c<12;c++){
-    const id=rows[r]+'-'+String(c+1).padStart(2,'0');
-    const b=document.createElement('button');b.className='palm';b.type='button';b.setAttribute('aria-label','Palm '+id);
-    const p={id,el:b,t:27+rnd()*3,h:36+Math.round(rnd()*12),score:0};
-    b.addEventListener('click',()=>select(p));
-    grid.appendChild(b);palms.push(p);
-  }
-}
-const TARGET=palms.find(p=>p.id==='C-07'), WATCH2=palms.find(p=>p.id==='F-10');
-let sel=palms.find(p=>p.id==='B-04');
+/* ---------- demo farm (simulated readings, illustrative rules) ---------- */
 const $=id=>document.getElementById(id);
-function level(p){return p.score>=3?'high':p.score>=1?'rising':'low'}
-function select(p){
-  if(sel) sel.el.classList.remove('sel');
-  sel=p;p.el.classList.add('sel');
-  $('r-id').textContent=p.id;$('r-ac').textContent=level(p);
-  $('r-t').textContent=p.t.toFixed(1)+' °C';$('r-h').textContent=p.h+' %';
-  $('w-lbl').textContent='Sound inside palm '+p.id+' (simulated)';
-}
-select(sel);
+const NS='http://www.w3.org/2000/svg', ROWS='ABCDEFGH', NR=8, NC=12, STEPS=144, PER_NIGHT=48, THR=.5, WIDE=12, QUIET=16;
+const X0=80, Y0=80, DX=88, DY=88, GW=[1160,388];
+const svg=$('farm'), mapbox=$('mapbox'), tip=$('tip'), hint=$('hint');
+const mk=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e};
+const prng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const f1=n=>n.toFixed(1);
 
-/* waveform canvas */
-const cv=$('wave'),cx=cv.getContext('2d');let ph=0;
-function draw(){
-  const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);
-  const hot=sel.score>=1, amp=sel.score>=3?1:sel.score>=1?.55:.12;
-  cx.lineWidth=2;cx.strokeStyle=hot?'#D8AE66':'#7FA88A';cx.beginPath();
-  for(let x=0;x<w;x+=3){
-    const t=(x+ph)/w;
-    let y=Math.sin(t*40)*.08+ (Math.random()-.5)*.25;
-    const burst=Math.max(0,Math.sin(t*9))**12; y+=(Math.random()-.5)*2.2*burst*amp;
-    const yy=h/2+y*h*.42*(.35+amp);
-    x?cx.lineTo(x,yy):cx.moveTo(x,yy);
+/* top-down date palm crowns, drawn once and reused */
+function frond(len,w,bend){
+  const cx=bend, cy=-len*.55, P=t=>[2*(1-t)*t*cx, 2*(1-t)*t*cy-t*t*len];
+  let d=`M0,0Q${f1(cx)},${f1(cy)} 0,${f1(-len)}`;
+  const n=Math.max(4,Math.round(len/4.2));
+  for(let k=2;k<=n;k++){
+    const t=k/(n+1), [x,y]=P(t), L=w*Math.sin(Math.PI*Math.min(1,t*1.05))*(1-.25*t)+1.6;
+    d+=`M${f1(x)},${f1(y)}l${f1(-L*.95)},${f1(-L*.38)}M${f1(x)},${f1(y)}l${f1(L*.95)},${f1(-L*.38)}`;
   }
-  cx.stroke();ph+=6;
-  if(!reduce) requestAnimationFrame(draw);
+  return d;
 }
-draw();
+const defs=mk('defs',{},svg);
+for(let v=0;v<3;v++){
+  const r=prng(31+v*101), g=mk('g',{id:'crown'+v,fill:'none','stroke-linecap':'round'},defs);
+  const layer=(count,len,w,sw,col,off)=>{for(let k=0;k<count;k++){
+    const a=off+k*360/count+(r()-.5)*14;
+    mk('path',{d:frond(len+(r()-.5)*8,w,(r()<.5?-1:1)*(len*.18+r()*len*.12)),transform:`rotate(${f1(a)})`,style:`stroke:var(${col})`,'stroke-width':sw},g);
+  }};
+  layer(11,47,10,2,'--f1',0); layer(7,32,8,1.8,'--f2',18); layer(4,16,5,1.6,'--f3',45);
+  mk('circle',{r:4.6,fill:'#5E5B3B'},g);
+}
 
-/* simulation */
-let timer=null,tick=0;
-const play=$('play'),alertBox=$('alert');
-function setAlert(k,h,p,hot){alertBox.className='alert'+(hot?' hot':'');alertBox.innerHTML=`<div class="k">${k}</div><h4>${h}</h4><p>${p}</p>`}
-function clock(){const night=Math.floor(tick/12)+1, hr=(18+(tick%12))%24;$('clock').textContent=`Night ${night}, ${String(hr).padStart(2,'0')}:00`}
-function step(){
-  tick++;clock();
-  if(!reduce){for(let i=0;i<10;i++){const p=palms[Math.floor(Math.random()*palms.length)];p.el.classList.remove('ping');void p.el.offsetWidth;p.el.classList.add('ping')}}
-  palms.forEach(p=>{p.t+=(Math.random()-.5)*.3;});
-  if(tick===8){WATCH2.score=1;WATCH2.el.classList.add('watch');setAlert('Simulation, night 1','Palm F-10: one unusual sound','A single feeding-like pattern. Probably wind or a pump nearby. Watching, no alert yet.',false)}
-  if(tick===14){WATCH2.score=0;WATCH2.el.classList.remove('watch');TARGET.score=1;TARGET.el.classList.add('watch');setAlert('Simulation, night 2','Palm C-07: feeding-like sound','F-10 went quiet, so it was dismissed. C-07 shows a repeating pattern. Watching.',false)}
-  if(tick===22){TARGET.score=2;setAlert('Simulation, night 2','Palm C-07: pattern repeats','Same pattern again, with matching trunk vibration. Confidence rising.',false)}
-  if(tick===30){TARGET.score=3;TARGET.el.classList.remove('watch');TARGET.el.classList.add('flag');select(TARGET);
-    setAlert('Simulation: alert sent to the farm owner','Inspect palm C-07','The pattern repeated across two nights, with matching trunk vibration. One palm to check instead of 96.',true);
-    stop();play.textContent='Done';play.disabled=true;return}
-  if(sel) select(sel);
+/* ground: soil, drip lines, labels, gateway */
+mk('rect',{width:1220,height:770,fill:'#0C241D'},svg);
+const tint=mk('rect',{width:1220,height:770,fill:'#020C08',opacity:0},svg);
+for(let r=0;r<NR;r++){
+  const y=Y0+r*DY;
+  mk('line',{x1:44,x2:1090,y1:y,y2:y,stroke:'rgba(239,232,218,.06)','stroke-width':2},svg);
+  mk('text',{x:20,y:y+8,'text-anchor':'middle',class:'farm-txt'},svg).textContent=ROWS[r];
 }
-function stop(){clearInterval(timer);timer=null}
-play.addEventListener('click',()=>{
-  if(timer){stop();play.textContent='Play the night';return}
-  play.textContent='Pause';timer=setInterval(step,reduce?150:380);
-  setAlert('Simulation','Devices are checking in','Each palm reports its readings to the farm gateway over LoRa.',false);
+for(let c=0;c<NC;c++) mk('text',{x:X0+c*DX,y:26,'text-anchor':'middle',class:'farm-txt'},svg).textContent=c+1;
+const gw=mk('g',{transform:`translate(${GW[0]},${GW[1]})`},svg);
+mk('circle',{r:16,class:'gw-ring'},gw);
+mk('line',{y1:-34,y2:14,stroke:'rgba(239,232,218,.55)','stroke-width':2.5},gw);
+mk('rect',{x:-12,y:-4,width:24,height:30,rx:4,fill:'#1B3D33',stroke:'rgba(239,232,218,.5)','stroke-width':1.5},gw);
+mk('circle',{cy:-36,r:4.5,fill:'#7FA88A'},gw);
+mk('text',{y:56,'text-anchor':'middle',class:'farm-txt'},gw).textContent='Gateway';
+const layerP=mk('g',{},svg);
+
+/* palms */
+const palms=[], rj=prng(7);
+for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
+  const id=ROWS[r]+'-'+String(c+1).padStart(2,'0'), i=palms.length;
+  const x=X0+c*DX+(rj()-.5)*7, y=Y0+r*DY+(rj()-.5)*7;
+  const g=mk('g',{class:'p',transform:`translate(${f1(x)},${f1(y)})`,tabindex:-1,role:'button','aria-label':'Palm '+id},layerP);
+  const hue=142+rj()*12;
+  mk('circle',{r:43,class:'basin'},g);
+  mk('circle',{cx:7,cy:9,r:31,class:'shadow'},g);
+  const hov=mk('g',{class:'hov'},g);
+  mk('use',{href:'#crown'+(i%3),transform:`rotate(${Math.round(rj()*360)}) scale(${(.86+rj()*.14).toFixed(2)})`,
+    style:`--f1:hsl(${hue|0} 27% ${23+rj()*6|0}%);--f2:hsl(${hue|0} 30% ${35+rj()*6|0}%);--f3:hsl(${hue|0} 32% ${50+rj()*8|0}%)`},hov);
+  mk('circle',{r:3.4,class:'led'},g);
+  mk('circle',{r:48,class:'ring'},g);
+  mk('circle',{r:48,class:'pulse'},g);
+  mk('circle',{r:53,class:'selr'},g);
+  const pin=mk('g',{class:'pin',transform:'translate(0,-66)'},g);
+  mk('rect',{x:-44,y:-19,width:88,height:34,rx:17},pin);if(r===0)pin.setAttribute('transform','translate(0,66)');
+  mk('text',{y:6,'text-anchor':'middle'},pin).textContent=id;
+  g.style.setProperty('--dl',(Math.hypot(GW[0]-x,GW[1]-y)/1100*.55).toFixed(2)+'s');
+  const p={id,i,r,c,g,v:-1,t0:(rj()-.5)*1.6,b0:rj()*2};
+  g.addEventListener('click',()=>onPalm(p));
+  g.addEventListener('focus',()=>{if(scn!=='you'||target!==null)select(p,true)});
+  g.addEventListener('pointerenter',()=>showTip(p));
+  g.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+  palms.push(p);
+}
+const idx=id=>palms.findIndex(p=>p.id===id);
+
+/* simulated sensor data for each scenario */
+function build(scn,tg){
+  const r=prng(scn==='wind'?11:scn==='you'?97+(tg??0)*13:7);
+  const act=palms.map(()=>{const a=new Float32Array(STEPS);for(let s=0;s<STEPS;s++)a[s]=.05+r()*.17;return a});
+  const vib=palms.map(()=>new Uint8Array(STEPS));
+  const bump=(i,s,v,vb)=>{if(s<0||s>=STEPS)return;act[i][s]=Math.max(act[i][s],v);if(vb)vib[i][s]=1};
+  const gust=(s,col)=>palms.forEach((p,i)=>{if(p.c>=col){bump(i,s,.56+r()*.28);bump(i,s+1,.52+r()*.2)}});
+  const larvae=(i,o)=>{
+    [[28,.56],[32,.6],[36,.58],[72,.66],[78,.7],[84,.72],[90,.68],[112,.78],[118,.82],[124,.85],[130,.8],[136,.84]]
+      .forEach(([s,v])=>{bump(i,s+o,v,1);bump(i,s+o-1,.3);bump(i,s+o+1,.34)});
+  };
+  if(scn==='infest'){larvae(idx('C-07'),0);bump(idx('F-10'),10,.62)}
+  if(scn==='wind'){gust(20,5);gust(66,4);gust(114,6);bump(idx('B-03'),40,.6);bump(idx('G-09'),98,.57)}
+  if(scn==='you'&&tg!==null){larvae(tg,Math.floor(r()*5)-2);gust(56,5);bump((tg+37)%96,18,.6)}
+  return run(act,vib);
+}
+/* the illustrative rules, applied step by step */
+function run(act,vib){
+  const N=palms.length, st=new Uint8Array(N), ev=palms.map(()=>[]), states=[], logs=[], cnt=[];
+  let unusual=0,noise=0,alerts=0;
+  for(let s=0;s<STEPS;s++){
+    const hits=[];for(let i=0;i<N;i++)if(act[i][s]>THR)hits.push(i);
+    const nz=new Uint8Array(N); unusual+=hits.length;
+    if(hits.length>=WIDE){noise+=hits.length;hits.forEach(i=>nz[i]=1);const pl=logs.filter(e=>e.k==='noise').pop();if(pl&&pl.s===s-1&&!pl.m){pl.n=Math.max(pl.n,hits.length);pl.m=1}else logs.push({s,k:'noise',n:hits.length})}
+    else hits.forEach(i=>{
+      const night=Math.floor(s/PER_NIGHT), newNight=ev[i].length&&!ev[i].some(e=>e.n===night);
+      ev[i].push({s,n:night,v:vib[i][s]});
+      const nights=new Set(ev[i].map(e=>e.n)).size, v=ev[i].some(e=>e.v);
+      if(st[i]===0){st[i]=1;logs.push({s,k:'watch',i})}
+      else if(st[i]===1&&nights>=2&&v&&ev[i].length>=3){st[i]=2;alerts++;logs.push({s,k:'alert',i})}
+      else if(st[i]===1&&ev[i].length===2)logs.push({s,k:'repeat',i});
+      else if(newNight)logs.push({s,k:st[i]===2?'still':'back',i,n:night});
+    });
+    for(let i=0;i<N;i++)if(st[i]===1&&ev[i].length===1&&s-ev[i][0].s>=QUIET){st[i]=0;ev[i]=[];logs.push({s,k:'dismiss',i})}
+    const snap=new Uint8Array(N);for(let i=0;i<N;i++)snap[i]=st[i]|(nz[i]?4:0);
+    states.push(snap);cnt.push([N*(s+1),unusual,noise,alerts]);
+  }
+  return {act,vib,states,logs,cnt};
+}
+
+/* state */
+let scn='infest', target=null, M=build('infest'), s=0, playing=false, speed=1, sel=palms[idx('B-04')], sent={}, last=0, acc=0;
+const time=k=>{const n=Math.floor(k/PER_NIGHT)+1, m=(k%PER_NIGHT)*15, h=(18+Math.floor(m/60))%24;return{n,hh:String(h).padStart(2,'0'),mm:String(m%60).padStart(2,'0')}};
+const stamp=k=>{const t=time(k);return`Night ${t.n}, ${t.hh}:${t.mm}`};
+const short=k=>{const t=time(k);return`N${t.n} ${t.hh}:${t.mm}`};
+const STXT=['Normal','Watching','Flagged','Normal'];
+function stOf(p,k=s){const v=M.states[k][p.i];return{st:v&3,nz:!!(v&4),sent:sent[p.i]!==undefined&&sent[p.i]<=k}}
+function evCount(p){let n=0;for(let k=0;k<=s;k++)if(M.act[p.i][k]>THR&&!(M.states[k][p.i]&4))n++;return n}
+function logText(e){
+  const id=e.i!==undefined?palms[e.i].id:'';
+  switch(e.k){
+    case'noise':return`Sound on ${e.n} palms at the same moment. Read as wind, not larvae. Ignored.`;
+    case'watch':return`${id}: an unusual, feeding-like sound. Watching.`;
+    case'repeat':return`${id}: the sound repeated. Keeping watch.`;
+    case'back':return`${id}: the pattern is back on night ${e.n+1}.`;
+    case'still':return`${id}: still active on night ${e.n+1}.`;
+    case'dismiss':return`${id}: no repeat in 4 hours. Dismissed.`;
+    case'alert':return`${id}: repeated on two nights with matching trunk vibration. Alert sent to the farm owner.`;
+    case'sent':return`${id}: inspector sent.`;
+  }
+}
+function allLogs(){
+  const L=M.logs.filter(e=>e.s<=s);
+  for(const i in sent)if(sent[i]<=s)L.push({s:sent[i],k:'sent',i:+i,u:1});
+  return L.sort((a,b)=>a.s-b.s||(a.u?1:0)-(b.u?1:0));
+}
+
+/* rendering */
+const alertBox=$('alert');
+let lastAlert='';
+function setAlert(k,h,p,hot){const html=`<div class="k">${k}</div><h4>${h}</h4><p>${p}</p>`;if(html===lastAlert)return;lastAlert=html;alertBox.className='alert'+(hot?' hot':'');alertBox.innerHTML=html}
+function summary(){
+  const fl=palms.filter(p=>stOf(p).st===2), al=M.logs.filter(e=>e.k==='alert'), dis=M.logs.filter(e=>e.k==='dismiss').length, nz=M.cnt[STEPS-1][2];
+  const gusts=M.logs.filter(e=>e.k==='noise').length;
+  if(scn==='you'&&target!==null){
+    const hit=al.find(e=>e.i===target);
+    return hit?['Simulation complete','Found it: '+palms[target].id,`You hid the infestation in ${palms[target].id}. The demo flagged it on ${stamp(hit.s).toLowerCase()} and ignored ${nz} sounds from a gust of wind on the way. In this simulation the pattern is always clear, so it is always found. Real detection and miss rates are not measured yet.`,true]
+              :['Simulation complete','Not found this time',`The pattern in ${palms[target].id} did not meet the rules. Reset and try another palm.`,false];
+  }
+  if(!fl.length)return['Simulation complete','Three nights, no alert.',`${nz} sounds from ${gusts} gusts were ignored as farm-wide noise, and ${dis} single sounds were dismissed. No one was sent out for a false alarm.`,false];
+  return['Simulation complete',`${fl.length} palm${fl.length===1?'':'s'} to check instead of 96.`,`${fl.map(p=>p.id).join(', ')} ${fl.length===1?'was':'were'} flagged on ${stamp(al[0].s).toLowerCase()}. ${dis} single sound${dis===1?' was':'s were'} dismissed along the way.`,true];
+}
+function renderAlert(){
+  if(scn==='you'&&target===null){setAlert('Your turn','Hide an infestation','Tap any palm on the map. The alert rules are not told which one you picked. Then press play.',false);return}
+  if(s===STEPS-1){setAlert(...summary());return}
+  const L=allLogs(), a=L.filter(e=>e.k==='alert').pop();
+  if(a){const id=palms[a.i].id, done=stOf(palms[a.i]).sent;
+    setAlert(done?'Inspection':'Alert sent to the farm owner',done?`Inspector on the way to ${id}`:`Inspect palm ${id}`,
+      done?'The team goes straight to one palm instead of walking the whole farm.':`The pattern repeated across two nights, with matching trunk vibration. From above, ${id} still looks healthy.`,true);return}
+  const e=L[L.length-1];
+  if(!e||s===0){setAlert('Simulation',scn==='you'?`Hidden in ${palms[target].id}`:'All palms reporting normally',
+    scn==='you'?'The alert rules are not told which palm you picked. Press play.':scn==='wind'?'A farm with no infestation, on three windy nights. Press play.':'In this demo, each device reports to the gateway every 15 minutes. Press play to start the night.',false);return}
+  setAlert(stamp(e.s),e.k==='noise'?'Farm-wide noise, ignored':e.k==='dismiss'?'False alarm dismissed':'Watching '+palms[e.i].id,logText(e),false);
+}
+let logLen=-1;
+function renderLog(){
+  const L=allLogs(); if(L.length===logLen)return; logLen=L.length;
+  const ol=$('log'); ol.innerHTML='';
+  if(!L.length){ol.innerHTML='<li class="empty">No events yet.</li>';return}
+  L.slice().reverse().forEach(e=>{
+    const li=document.createElement('li'), b=document.createElement(e.i!==undefined?'button':'div');if(e.i!==undefined)b.type='button';b.className='le';
+    b.innerHTML=`<span class="t">${short(e.s)}</span><span class="${e.k==='alert'?'alert-l':''}">${logText(e)}</span>`;
+    b.addEventListener('click',()=>{if(e.i!==undefined)select(palms[e.i],false)});
+    li.appendChild(b);ol.appendChild(li);
+  });
+}
+function renderCard(){
+  const p=sel, o=stOf(p), a=M.act[p.i][s], t=time(s);
+  $('p-id').textContent='Palm '+p.id;
+  const chip=$('p-chip'), cls=o.sent?'sent':o.nz?'noise':['','watch','flag'][o.st];
+  chip.className='chip '+cls; chip.textContent=o.sent?'Inspector sent':o.nz?'Wind noise':STXT[o.st];
+  const ac=$('r-ac'); ac.textContent=a>THR?(o.nz?'loud, farm-wide':'feeding-like'):a>.28?'faint':'quiet'; ac.className=a>THR&&!o.nz?'hi':'';
+  const vb=$('r-vb'), v=M.vib[p.i][s]; vb.textContent=v?'matches sound':'steady'; vb.className=v?'hi':'';
+  $('r-t').textContent=(31-8*(s%PER_NIGHT)/(PER_NIGHT-1)+p.t0).toFixed(1)+' °C';
+  $('r-b').textContent=Math.round(97+p.b0-.12*(s%PER_NIGHT))+' %';
+  $('w-lbl').textContent='Simulated sound inside palm '+p.id;
+  const btn=$('inspect'); btn.hidden=!(o.st===2&&!o.sent); btn.textContent='Send an inspector to '+p.id;
+  drawSpark(); if(reduce)drawWave();
+}
+function render(){
+  const snap=M.states[s];
+  palms.forEach(p=>{
+    const v=snap[p.i]|(sent[p.i]!==undefined&&sent[p.i]<=s?8:0); if(v===p.v)return; p.v=v;
+    const st=v&3; p.g.classList.toggle('watch',st===1); p.g.classList.toggle('flag',st===2);
+    p.g.classList.toggle('noise',!!(v&4)&&st!==2); p.g.classList.toggle('sent',!!(v&8));
+    p.g.setAttribute('aria-label',`Palm ${p.id}, ${v&8?'inspector sent':v&4?'farm-wide noise':STXT[st].toLowerCase()}`);
+  });
+  const t=time(s), hr=(t.hh|0)+(t.mm|0)/60, depth=hr>=18?(hr-18)/6:hr<6?1-hr/6*.8:0;
+  tint.setAttribute('opacity',(depth*.32).toFixed(3));
+  $('clock').textContent=stamp(s);
+  const sc=$('scrub'); sc.value=s; sc.style.setProperty('--pct',(s/(STEPS-1)*100).toFixed(1)+'%');
+  sc.setAttribute('aria-valuetext',stamp(s));
+  const c=M.cnt[s]; ['c1','c2','c3','c4'].forEach((id,k)=>$(id).textContent=c[k].toLocaleString('en-US'));
+  $('c4w').classList.toggle('hot',c[3]>0);
+  renderAlert(); renderLog(); renderCard();
+}
+
+/* charts */
+const sp=$('spark'), spx=sp.getContext('2d');
+function drawSpark(){
+  const w=sp.width,h=sp.height,pad=22,top=26,H=h-top-pad, X=k=>k/(STEPS-1)*w, Y=v=>top+H-Math.min(1,v)*H;
+  spx.clearRect(0,0,w,h); spx.font='500 19px "Geist Mono",monospace';
+  for(let n=0;n<3;n++){const x=X(n*PER_NIGHT);
+    if(n){spx.strokeStyle='rgba(239,232,218,.14)';spx.setLineDash([4,6]);spx.beginPath();spx.moveTo(x,top-6);spx.lineTo(x,h-pad+4);spx.stroke()}
+    spx.fillStyle='rgba(239,232,218,.5)';spx.fillText('Night '+(n+1),x+8,18)}
+  spx.setLineDash([8,7]);spx.strokeStyle='rgba(216,174,102,.55)';spx.beginPath();spx.moveTo(0,Y(THR));spx.lineTo(w,Y(THR));spx.stroke();spx.setLineDash([]);
+  spx.fillStyle='rgba(216,174,102,.75)';spx.fillText('alert level',w-118,Y(THR)-8);
+  const a=M.act[sel.i];
+  spx.lineWidth=2.2;spx.strokeStyle='#7FA88A';spx.beginPath();
+  for(let k=0;k<=s;k++){k?spx.lineTo(X(k),Y(a[k])):spx.moveTo(X(k),Y(a[k]))}spx.stroke();
+  for(let k=0;k<=s;k++)if(a[k]>THR){const nz=M.states[k][sel.i]&4;spx.fillStyle=nz?'rgba(239,232,218,.6)':'#E8C27F';spx.beginPath();spx.arc(X(k),Y(a[k]),5,0,7);spx.fill()}
+  spx.strokeStyle='rgba(239,232,218,.6)';spx.lineWidth=1.5;spx.beginPath();spx.moveTo(X(s),top-6);spx.lineTo(X(s),h-pad+4);spx.stroke();
+}
+const cv=$('wave'), cx=cv.getContext('2d'); let ph=0, waveOn=true;
+new IntersectionObserver(es=>{waveOn=es[0].isIntersecting}).observe(cv);
+function drawWave(){
+  const w=cv.width,h=cv.height,a=M.act[sel.i][s],o=stOf(sel),hot=a>THR&&!o.nz, amp=Math.min(1,a*1.5);
+  cx.clearRect(0,0,w,h);cx.lineWidth=2;cx.strokeStyle=hot?'#E8C27F':o.nz?'rgba(239,232,218,.7)':'#7FA88A';cx.beginPath();
+  for(let x=0;x<w;x+=3){
+    const t=(x+ph)/w; let y=Math.sin(t*40)*.06+(Math.random()-.5)*.18;
+    const burst=Math.max(0,Math.sin(t*(o.nz?3:9)))**(o.nz?2:12); y+=(Math.random()-.5)*2.4*burst*amp;
+    const yy=h/2+y*h*.42*(.3+amp); x?cx.lineTo(x,yy):cx.moveTo(x,yy);
+  }
+  cx.stroke();ph+=5;
+}
+
+/* playback */
+let ciFlip=false;
+function checkIn(){if(reduce)return;ciFlip=!ciFlip;svg.classList.toggle('ca',ciFlip);svg.classList.toggle('cb',!ciFlip)}
+function setPlaying(v){
+  playing=v; $('play').textContent=v?'Pause':s>=STEPS-1?'Replay':'Play';
+  $('clockwrap').classList.toggle('run',v); acc=0; last=performance.now();
+}
+function goTo(k,auto){
+  const prev=s; s=Math.max(0,Math.min(STEPS-1,k));
+  if(auto&&s%4===0)checkIn();
+  if(auto){const a=M.logs.find(e=>e.k==='alert'&&e.s>prev&&e.s<=s);if(a)select(palms[a.i],false,true)}
+  render();
+  if(s>=STEPS-1&&playing)setPlaying(false);
+}
+function loop(now){
+  if(playing){acc+=Math.min(now-last,400);const per=200/speed;while(acc>=per&&playing){acc-=per;goTo(s+1,true)}}
+  last=now;
+  if(waveOn&&(!reduce||playing))drawWave();
+  requestAnimationFrame(loop);
+}
+$('play').addEventListener('click',()=>{
+  if(scn==='you'&&target===null)return;
+  if(!playing&&s>=STEPS-1){s=0;sent={};logLen=-1;palms.forEach(p=>p.v=-1);render()}
+  setPlaying(!playing);
 });
-$('reset').addEventListener('click',()=>{
-  stop();tick=0;clock();palms.forEach(p=>{p.score=0;p.el.classList.remove('watch','flag','ping')});
-  play.disabled=false;play.textContent='Play the night';select(palms.find(p=>p.id==='B-04'));
-  setAlert('Simulation','All palms reporting normally','Press "Play the night" to start the simulation.',false);
+$('scrub').addEventListener('input',e=>{if(playing)setPlaying(false);goTo(+e.target.value,false);$('play').textContent=s>=STEPS-1?'Replay':'Play'});
+document.querySelectorAll('#speed button').forEach(b=>b.addEventListener('click',()=>{
+  speed=+b.dataset.v;document.querySelectorAll('#speed button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+function reset(){
+  setPlaying(false); s=0; sent={}; logLen=-1;
+  if(scn==='you')target=null;
+  M=build(scn,target); palms.forEach(p=>p.v=-1);
+  hint.classList.toggle('on',scn==='you'&&target===null);
+  $('play').disabled=$('scrub').disabled=scn==='you'&&target===null; $('play').textContent='Play';
+  render();
+}
+$('reset').addEventListener('click',reset);
+document.querySelectorAll('#scn button').forEach(b=>b.addEventListener('click',()=>{
+  scn=b.dataset.s;document.querySelectorAll('#scn button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  select(palms[idx(scn==='wind'?'E-08':'B-04')],true,true);reset();
+}));
+$('inspect').addEventListener('click',()=>{sent[sel.i]=s;logLen=-1;sel.v=-1;render();$('p-id').focus()});
+
+/* selecting palms */
+function select(p,fromFocus,quiet){
+  if(sel)sel.g.classList.remove('sel'),sel.g.setAttribute('tabindex',-1);
+  sel=p;p.g.classList.add('sel');p.g.setAttribute('tabindex',0);
+  if(!quiet&&!fromFocus&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#farm'))p.g.focus({preventScroll:true});
+  renderCard();
+}
+function onPalm(p){
+  if(scn==='you'&&target===null){
+    target=p.i; M=build('you',target); palms.forEach(q=>q.v=-1); s=0; sent={};
+    hint.classList.remove('on'); $('play').disabled=$('scrub').disabled=false; logLen=-1;
+    select(p,false); render(); return;
+  }
+  select(p,false);
+}
+svg.addEventListener('keydown',e=>{
+  const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-NC,ArrowDown:NC}[e.key];
+  if(m!==undefined){e.preventDefault();const n=sel.i+m;if(n>=0&&n<palms.length&&!(Math.abs(m)===1&&Math.floor(n/NC)!==sel.r)){const p=palms[n];p.g.focus({preventScroll:true});select(p,true)}}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();onPalm(sel)}
 });
+function showTip(p){
+  const o=stOf(p), b=p.g.querySelector('.basin').getBoundingClientRect(), m=mapbox.getBoundingClientRect(), n=evCount(p);
+  const txt=scn==='you'&&target===null?`${p.id}: hide it here`:`${p.id} · ${o.sent?'inspector sent':o.nz?'wind noise':STXT[o.st].toLowerCase()} · ${n} unusual sound${n===1?'':'s'}`;
+  tip.textContent=txt; tip.classList.toggle('below',p.r===0);
+  const half=tip.offsetWidth/2+6; tip.style.left=Math.min(m.width-half,Math.max(half,b.left+b.width/2-m.left))+'px';
+  tip.style.top=(p.r===0?b.bottom-m.top:b.top-m.top)+'px'; tip.classList.add('on');
+}
+
+/* start */
+const narrow=matchMedia('(max-width:700px)'), fitMap=()=>svg.setAttribute('viewBox',narrow.matches?'0 0 1096 770':'0 0 1220 770');
+fitMap(); narrow.addEventListener('change',fitMap);
+sel.g.classList.add('sel'); sel.g.setAttribute('tabindex',0);
+if(document.documentElement.classList.contains('shot')){s=84;select(palms[idx('C-07')],true,true)}
+render(); requestAnimationFrame(t=>{last=t;loop(t)});
 
 /* ---------- pricing calculator (list prices) ---------- */
 const range=$('palms');let farms=1;
