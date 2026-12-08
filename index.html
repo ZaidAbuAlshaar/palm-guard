@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Palm Guard — AI early detection of the Red Palm Weevil</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Palm Guard: a low-cost, solar-powered device on every date palm that listens for Red Palm Weevil larvae and alerts the farmer early. Team VCoders, Amman, Jordan.">
+<link rel="icon" href="img/logo.png">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ink:#13312A; --deep:#0E2922; --paper:#EFE8DA; --card:#F7F2E8;
+    --gold:#B88945; --gold2:#D8AE66; --sage:#A2B5A8; --text:#25342F; --muted:#5E6B65;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper)}
+  body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--text);font-size:9.2pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper)}
+  .page:last-child{page-break-after:auto}
+  h1,h2,h3,.num{font-family:"Century Schoolbook",Georgia,serif;color:var(--ink);font-weight:700}
+  .kicker{font-size:7.2pt;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .band{background:var(--deep);color:var(--paper);padding:6.5mm 14mm 6mm;display:flex;gap:7mm;align-items:center}
+  .band img{width:15mm;height:15mm;object-fit:contain;background:var(--paper);border-radius:3mm;padding:1.2mm}
+  .band .name{font-family:"Century Schoolbook",Georgia,serif;font-size:21pt;color:var(--paper);line-height:1}
+  .band .name b{color:var(--gold2);font-weight:700}
+  .band .meta{margin-left:auto;text-align:right;font-size:8pt;color:var(--sage);line-height:1.5}
+  .band .meta strong{color:var(--gold2);letter-spacing:.2em;font-size:7pt;text-transform:uppercase}
+  .wrap{padding:5.5mm 14mm 0}
+  .lead{display:grid;grid-template-columns:1.05fr .95fr;gap:7mm;align-items:stretch}
+  .lead h1{font-size:21pt;line-height:1.1;margin:1.5mm 0 2.5mm}
+  .lead p.sub{font-size:10.2pt;color:var(--text);margin-bottom:3mm}
+  figure{margin:0}
+  figure img{width:100%;display:block;object-fit:cover;border-radius:2.5mm}
+  figcaption{font-size:7.2pt;color:var(--muted);font-style:italic;margin-top:1.4mm;line-height:1.3}
+  .hero img{height:64mm}
+  h2{font-size:13.5pt;margin:0 0 2mm}
+  .sec{margin-top:3.6mm}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+  .stat{background:var(--card);border-radius:2.5mm;padding:3mm 3mm 2.6mm;border-top:1.2mm solid var(--gold2)}
+  .stat .num{font-size:17pt;color:var(--gold);line-height:1.05}
+  .stat .lbl{font-size:7.6pt;color:var(--muted);margin-top:1.2mm;line-height:1.3}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-top:2.5mm}
+  .step{background:var(--ink);color:var(--paper);border-radius:2.5mm;padding:2.4mm 2.6mm}
+  .step b{display:block;font-family:"Century Schoolbook",Georgia,serif;color:var(--gold2);font-size:10.5pt;margin-bottom:1mm}
+  .step span{font-size:7.4pt;color:#DCE3DE;line-height:1.3;display:block}
+  ul.clean{list-style:none}
+  ul.clean li{padding:.9mm 0 .9mm 4.2mm;position:relative;border-bottom:.25mm solid #DDD3C0}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li::before{content:"";position:absolute;left:0;top:2.5mm;width:1.8mm;height:1.8mm;background:var(--gold2);border-radius:50%}
+  .status{background:var(--card);border-left:1.2mm solid var(--gold);border-radius:0 2.5mm 2.5mm 0;padding:2.6mm 3.5mm}
+  .status dt{font-weight:700;color:var(--ink);font-size:9pt}
+  .status dd{margin:0 0 1.2mm;font-size:8.4pt}
+  .status dd:last-child{margin-bottom:0}
+  .photos3{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .photos3 img{height:36mm}
+  .foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.4pt;color:var(--muted);border-top:.3mm solid #D3C7B0;padding-top:2mm}
+  .price{width:100%;border-collapse:collapse;margin-top:1mm;font-size:8.8pt}
+  .price td{padding:1.4mm 0;border-bottom:.25mm solid #DDD3C0;vertical-align:top}
+  .price td:last-child{text-align:right;font-weight:700;color:var(--ink);white-space:nowrap;padding-left:3mm}
+  .team{display:grid;grid-template-columns:78mm 1fr;gap:6mm;align-items:center}
+  .team img{height:42mm}
+  .person{padding:1.6mm 0;border-bottom:.25mm solid #DDD3C0}
+  .person:last-child{border-bottom:0}
+  .person b{font-family:"Century Schoolbook",Georgia,serif;color:var(--ink);font-size:10.5pt;display:block}
+  .person span{font-size:8pt;color:var(--gold);font-weight:700;letter-spacing:.04em}
+  .person em{display:block;font-style:normal;font-size:8.2pt;color:var(--text)}
+  .rec{display:grid;grid-template-columns:1fr 50mm;gap:6mm;align-items:start}
+  
+  .next{background:var(--deep);color:var(--paper);border-radius:3mm;padding:4mm 5.5mm;margin-top:4mm}
+  .next h2{color:var(--gold2);font-size:12.5pt}
+  .next ol{margin:1mm 0 0 4.5mm;columns:2;column-gap:8mm;font-size:8.2pt;color:#E4E9E5}
+  .next ol li{margin-bottom:1.4mm;break-inside:avoid}
+  .note{font-size:7.6pt;color:var(--muted);margin-top:2mm}
+
+  @page{size:auto;margin:0}
+  .page{width:auto;max-width:960px;height:auto;margin:0 auto;overflow:visible;padding-bottom:16mm}
+  .page + .page{border-top:.3mm solid #D3C7B0}
+  .foot{position:static;margin-top:8mm}
+  body > .page:first-child{max-width:none}
+  body > .page:first-child > .wrap,body > .page:first-child > .foot{max-width:960px;margin-left:auto;margin-right:auto}
+  @media (max-width:720px){
+    body{font-size:10.5pt}
+    .lead,.two,.team,.rec{grid-template-columns:1fr !important}
+    .stats,.steps{grid-template-columns:1fr 1fr}
+    .next ol{columns:1}
+    .band{flex-wrap:wrap}
+    .band .meta{margin-left:0;text-align:left;width:100%}
+    .hero img{height:auto}
+    .foot{flex-direction:column;gap:1mm}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="band">
+    <img src="img/logo.png" alt="Palm Guard logo">
+    <div class="name">Palm <b>Guard</b></div>
+    <div class="meta"><strong>Company profile</strong><br>December 2026 · Team VCoders · Amman, Jordan</div>
+  </div>
+
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <div class="kicker">AI-powered early detection · Red Palm Weevil</div>
+        <h1>We listen to the palm from the inside.</h1>
+        <p class="sub">Palm Guard is a low-cost, solar-powered device that sits on every date palm, listens for weevil larvae feeding inside the trunk, and alerts the farmer while the palm can still be saved.</p>
+        <div class="status">
+          <dl>
+            <dt>Stage</dt>
+            <dd>Working prototype, validated in the lab (TRL 4). Pre-revenue, self-funded by the founders and competition prize money.</dd>
+            <dt>Focus</dt>
+            <dd>Food security: protecting date palms, a staple crop across the Gulf and North Africa.</dd>
+          </dl>
+        </div>
+      </div>
+      <figure class="hero">
+        <img src="img/device_wide.jpg" alt="Palm Guard prototype mounted at the base of a date palm">
+        <figcaption>Our working prototype mounted on a date palm. This is today's build: the enclosure and electronics will keep improving through the pilot.</figcaption>
+      </figure>
+    </div>
+
+    <div class="sec">
+      <div class="kicker">01 · The problem</div>
+      <h2>A palm can be dead before it looks sick.</h2>
+      <div class="two">
+        <p>The Red Palm Weevil is the most destructive pest of date palms. Its larvae feed hidden inside the trunk, so an infested palm can look healthy until it collapses. Detection today is mostly manual: visual inspection, pheromone traps and sniffer dogs, done in rounds. Between rounds, no one is watching each palm.</p>
+        <figure>
+          <img src="img/larvae.jpg" alt="Red Palm Weevil larvae inside a cut palm trunk" style="height:25mm">
+          <figcaption>Red Palm Weevil larvae inside a cut trunk: the damage stays out of sight.</figcaption>
+        </figure>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">60+</div><div class="lbl">Countries where the weevil is reported (FAO, 2017)</div></div>
+        <div class="stat"><div class="num">~50M</div><div class="lbl">Farmers whose livelihoods are affected (FAO)</div></div>
+        <div class="stat"><div class="num">$34M</div><div class="lbl">Saudi Arabia's yearly control programme for ~613,000 infested palms (2023 brief)</div></div>
+        <div class="stat"><div class="num">$2,200</div><div class="lbl">Income lost per fallen palm in Saudi Arabia (2023 brief)</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="kicker">02 · The solution</div>
+      <h2>One device per palm. Several senses. One dashboard.</h2>
+      <div class="steps">
+        <div class="step"><b>Detect</b><span>INMP441 microphone and piezo contact sensor, plus vibration, temperature and humidity, at each palm.</span></div>
+        <div class="step"><b>Send</b><span>An ESP32-S3 sends compact readings over LoRa to a farm gateway. No Wi-Fi, mains power or SIM at each palm.</span></div>
+        <div class="step"><b>Analyse</b><span>Cloud AI models cross-check the signals and flag the palm that needs attention.</span></div>
+        <div class="step"><b>Alert</b><span>The farm owner sees each palm's status on a dashboard and gets an alert naming the tree.</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="two">
+        <div>
+          <div class="kicker">03 · Where we are today</div>
+          <h2>Measured, and not yet proven.</h2>
+          <ul class="clean">
+            <li>Working prototype: solar, battery, sensors and LoRa in one enclosure, plus our own carrier PCB design (not yet manufactured).</li>
+            <li>Early result: 82%+ accuracy in lab testing. Under ongoing research and refinement; not a field result.</li>
+            <li>No field detection or false-alarm rate yet: measuring them on Qatari palms is the pilot's first job.</li>
+          </ul>
+        </div>
+        <div class="photos3">
+          <figure><img src="img/device_close.jpg" alt="Prototype close-up with solar panel and status LEDs"><figcaption>Solar panel and status LEDs.</figcaption></figure>
+          <figure><img src="img/wiring.jpg" alt="Prototype opened to show internal wiring"><figcaption>Inside the current prototype.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Palm Guard · Team VCoders</span><span>abualshaarzaid@gmail.com</span></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="wrap" style="padding-top:8mm">
+    <div class="two">
+      <div>
+        <div class="kicker">04 · Business model</div>
+        <h2>Sell the device once. Charge per tree.</h2>
+        <table class="price">
+          <tr><td>Device, one per palm (one-time)</td><td>$30</td></tr>
+          <tr><td>Farm gateway (one-time)</td><td>~$150 per farm</td></tr>
+          <tr><td>Cloud AI, dashboard and alerts, per tree per month</td><td>$0.80 / $0.60 / $0.40</td></tr>
+        </table>
+        <p class="note">Subscription tiers: up to 200 trees / 201–1,000 trees / above 1,000 trees. Customers: commercial date farms first (B2B), then government programmes and municipalities. Revenue today: none (pre-revenue).</p>
+      </div>
+      <div>
+        <div class="kicker">05 · Market</div>
+        <h2>Qatar first, then Jordan and the GCC.</h2>
+        <ul class="clean">
+          <li><b>Qatar:</b> more than 638,000 palms on 885 farms (2026).</li>
+          <li><b>Jordan, our home market:</b> nearly 1 million date palms (2025).</li>
+          <li><b>Saudi Arabia:</b> 37.9 million palms (GASTAT, 2025).</li>
+          <li><b>Interest:</b> farmers registered interest covering 50,000+ palms at the 7th International Jordanian Dates Festival (2025). These are expressions of interest, not signed contracts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="kicker">06 · Team</div>
+      <h2>Three co-founders, building in-house.</h2>
+      <div class="team">
+        <figure><img src="img/team.jpg" alt="The three Palm Guard co-founders"><figcaption>The three co-founders of Palm Guard.</figcaption></figure>
+        <div>
+          <div class="person"><b>Zaid Abu Alshaar</b><span>Co-Founder</span><em>Leads software, PCB design and the business side.</em></div>
+          <div class="person"><b>Abdalrahman Al-Kurdi</b><span>Co-Founder</span><em>Leads the AI models and the data pipeline.</em></div>
+          <div class="person"><b>Abdalrahman Al-Haymouni</b><span>Co-Founder</span><em>Leads hardware, from sensor integration and assembly to field testing.</em></div>
+          <p class="note">Team VCoders, working together for more than two years. Embedded systems, PCB, AI/ML, cloud and web are all built by the three of us.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="kicker">07 · Recognition</div>
+      <h2>More than 10 competition wins as a team.</h2>
+      <div class="rec">
+        <div>
+          <ul class="clean">
+            <li>Stars of Science Season 18 (Qatar Foundation): Palm Guard reached the Innovation Room</li>
+            <li>1st Place, IEEE Region 8 Humanitarian Technology Hackathon 2026 (final at the IEEE R8 SYP Congress, Kraków, Poland)</li>
+            <li>1st Place, AI EXPO Jordan 2026, Student Projects</li>
+            <li>Best Innovation, WRCC 2026 (Baku, Azerbaijan)</li>
+            <li>Best Innovation in Palms and Dates, 7th International Jordanian Dates Festival (Jordan Dates Association, 2025)</li>
+            <li>1st Place, IEEE Sustainable Tech Hackathon · 2nd Place, Irada Competition (2026)</li>
+          </ul>
+          
+        </div>
+        <figure><img src="img/trophy.jpg" alt="Best Innovation trophy at the 7th International Jordanian Dates Festival" style="height:58mm;object-fit:contain;background:#fff"><figcaption>Our Best Innovation trophy, 7th International Jordanian Dates Festival.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="next">
+      <div class="kicker" style="color:var(--sage)">08 · At QSTP</div>
+      <h2>From a prototype to a system proven on Qatari palms.</h2>
+      <ol>
+        <li>Install devices on palms in Qatari farms and collect labelled field data with local entomologists.</li>
+        <li>Measure detection and false-alarm rates under real farm noise: pumps, vehicles and wind.</li>
+        <li>Test enclosure, solar power, battery life and LoRa range in Qatar's summer heat and humidity.</li>
+        <li>Build the dashboard and alerts with farm owners and inspectors as test users.</li>
+        <li>Design for volume production at the $30 price point.</li>
+        <li>Publish a pilot report to support first sales in mid-2027.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="foot"><span>Pitch video: youtu.be/p29MxUNChc8</span><span>abualshaarzaid@gmail.com</span></div>
+</section>
+
+</body>
+</html>
